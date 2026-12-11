@@ -1,0 +1,42 @@
+# Dependencies & build artifacts
+node_modules/
+app/server/node_modules/
+app/web/node_modules/
+app/server/dist/
+app/web/dist/
+
+# Official Tela release binaries (extract separately from sfumato-ai/tela releases)
+tela-windows-x86_64*/
+
+# Runtime data, user config, logs, caches, thumbnails, and runtime junctions
+data/
+*.log
+*.pid
+.env
+.env.*
+
+# Model weights & local files (directory skeleton preserved via .gitkeep)
+models/*/*
+!models/*/.gitkeep
+models/**/*.safetensors
+models/**/*.ckpt
+models/**/*.pt
+models/**/*.pth
+models/**/*.bin
+models/**/*.gguf
+models/**/*.onnx
+
+# User input, output media & local system prompts (directory skeleton preserved via .gitkeep)
+input/*
+!input/.gitkeep
+output/*
+!output/.gitkeep
+prompt/*
+!prompt/.gitkeep
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

@@ -1,0 +1,102 @@
+:root {
+  color-scheme: dark;
+
+  /* Matte Obsidian Darkroom Surfaces */
+  --bg-canvas: #0B0C0F;
+  --bg-panel: #12141A;
+  --bg-surface: #181B22;
+  --bg-surface-hover: #1F232D;
+  --bg-inset: #0E1015;
+  --bg-stage: #08090C;
+
+  /* Left Rail Card Surfaces */
+  --rail-container-bg: #0E1016;
+  --rail-container-border: #222633;
+  --rail-card-bg: #141720;
+  --rail-card-hover-bg: #171B26;
+  --rail-card-border: #232836;
+  --rail-card-hover-border: #343B4E;
+  --rail-card-open-border: #D86435;
+  --rail-card-open-bg: linear-gradient(180deg, rgba(235, 110, 59, 0.11) 0%, rgba(20, 23, 32, 0.96) 72px);
+  --rail-title-color: #E06430;
+  --rail-sub-color: #8790A3;
+  --rail-pill-bg: #1B1F2B;
+  --rail-pill-border: #2E3444;
+  --rail-pill-text: #9CA5B8;
+  --rail-cli-bg: #08090D;
+  --rail-cli-text: #C7D0DF;
+
+  /* 1px Structural Hairlines */
+  --border-subtle: #262A34;
+  --border-strong: #343A48;
+  --border-focus: #2EE6A6;
+
+  /* Typography */
+  --text-primary: #ECEEF2;
+  --text-secondary: #8E95A5;
+  --text-muted: #5E6575;
+  --text-inverse: #071A13;
+
+  /* Surgical Semantic Accents */
+  --accent-primary: #2EE6A6;
+  --accent-primary-hover: #24CC92;
+  --accent-primary-dim: rgba(46, 230, 166, 0.12);
+  --accent-warning: #F59E0B;
+  --accent-warning-dim: rgba(245, 158, 11, 0.12);
+  --accent-danger: #EF4444;
+  --accent-danger-dim: rgba(239, 68, 68, 0.12);
+  --accent-info: #38BDF8;
+  --accent-info-dim: rgba(56, 189, 248, 0.12);
+
+  /* Radii & Fonts */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --font-sans: "Inter", "Segoe UI", "Microsoft YaHei UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-canvas: #EEF1F6;
+  --bg-panel: #FFFFFF;
+  --bg-surface: #F6F8FB;
+  --bg-surface-hover: #EBF0F7;
+  --bg-inset: #F1F4F9;
+  --bg-stage: #111318;
+
+  --rail-container-bg: #F7F9FC;
+  --rail-container-border: #DCE2EC;
+  --rail-card-bg: #FFFFFF;
+  --rail-card-hover-bg: #F4F7FC;
+  --rail-card-border: #DCE2EC;
+  --rail-card-hover-border: #BAC5D8;
+  --rail-card-open-border: #D95B26;
+  --rail-card-open-bg: linear-gradient(180deg, rgba(235, 110, 59, 0.1) 0%, #FFFFFF 72px);
+  --rail-title-color: #C95322;
+  --rail-sub-color: #5C667A;
+  --rail-pill-bg: #EEF2F8;
+  --rail-pill-border: #D0D8E6;
+  --rail-pill-text: #4B5568;
+  --rail-cli-bg: #F1F4F9;
+  --rail-cli-text: #1F2937;
+
+  --border-subtle: #DCE2EC;
+  --border-strong: #BFC8D8;
+  --border-focus: #0FA974;
+
+  --text-primary: #141923;
+  --text-secondary: #4E586B;
+  --text-muted: #7B8599;
+  --text-inverse: #FFFFFF;
+
+  --accent-primary: #0FA974;
+  --accent-primary-hover: #0B8F62;
+  --accent-primary-dim: rgba(15, 169, 116, 0.12);
+  --accent-warning: #C97A00;
+  --accent-warning-dim: rgba(217, 119, 6, 0.12);
+  --accent-danger: #DC2626;
+  --accent-danger-dim: rgba(220, 38, 38, 0.1);
+  --accent-info: #0284C7;
+  --accent-info-dim: rgba(2, 132, 199, 0.1);
+}

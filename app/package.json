@@ -1,0 +1,15 @@
+{
+  "name": "tela-studio",
+  "version": "1.0.0",
+  "description": "Standalone zero-Python local WebUI workbench for sfumato-ai/tela (MiniMax-H3)",
+  "license": "BUSL-1.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix web install",
+    "build": "npm --prefix web run build && npm --prefix server run build",
+    "test": "npm --prefix server test && npm --prefix web test",
+    "typecheck": "npm --prefix server run typecheck && npm --prefix web run typecheck",
+    "start": "node server/dist/index.js"
+  }
+}
