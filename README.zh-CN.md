@@ -84,13 +84,7 @@ tela-studio/
    ```
 2. 将官方 `tela-windows-x86_64*.zip` 解压至仓库根目录，确保存在 `tela-windows-x86_64*/bin/tela.exe`。
 3. 将 MiniMax-H3 相关 `.safetensors` 权重放入 `models/` 对应子目录，或启动后在界面右上角 **设置** 中添加已有模型目录（只读扫描，无需重复拷贝）。
-4. 安装依赖并构建前后端：
-   ```bash
-   cd app
-   npm run install:all
-   npm run build
-   ```
-5. 双击根目录下的 **`start-tela-studio.bat`** 即可自动启动并在浏览器打开 `http://127.0.0.1:3876`。使用完毕后点击界面右上角的 **退出** 按钮即可安全关闭后台服务。
+4. 直接双击根目录下的 **`start-tela-studio.bat`** 即可自动完成首次依赖安装、前后端构建并在浏览器打开 `http://127.0.0.1:3876`（无需手动敲 `npm` 命令）。使用完毕后点击界面右上角的 **退出** 按钮即可安全关闭后台服务。
 
 ---
 

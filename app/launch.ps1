@@ -6,6 +6,8 @@
 
 $ErrorActionPreference = 'Stop'
 $StudioRoot = Split-Path -Parent $PSScriptRoot
+$ServerModules = Join-Path $PSScriptRoot 'server\node_modules\.bin\tsc.cmd'
+$WebModules = Join-Path $PSScriptRoot 'web\node_modules\.bin\vite.cmd'
 $ServerDist = Join-Path $PSScriptRoot 'server\dist\index.js'
 $WebDist = Join-Path $PSScriptRoot 'web\dist\index.html'
 $DataDir = Join-Path $StudioRoot 'data'
@@ -14,7 +16,23 @@ $StdoutLog = Join-Path $DataDir 'studio.stdout.log'
 $StderrLog = Join-Path $DataDir 'studio.stderr.log'
 $Url = "http://127.0.0.1:$Port"
 
+if (-not (Get-Command node -ErrorAction SilentlyContinue) -or -not (Get-Command npm -ErrorAction SilentlyContinue)) {
+  throw '未检测到 Node.js / npm，请先安装 Node.js v22+ (https://nodejs.org/) 后重试。'
+}
+
 New-Item -ItemType Directory -Force -Path $DataDir | Out-Null
+
+# Auto-install dependencies on fresh clone
+if (-not (Test-Path $ServerModules) -or -not (Test-Path $WebModules)) {
+  Write-Host '首次启动，正在自动安装前端与后端依赖 (npm install)...' -ForegroundColor Cyan
+  Push-Location $PSScriptRoot
+  try {
+    npm run install:all
+    if ($LASTEXITCODE -ne 0) { throw '依赖安装失败，请检查网络连接或 Node.js 版本' }
+  } finally {
+    Pop-Location
+  }
+}
 
 # Build if needed
 if (-not (Test-Path $ServerDist) -or -not (Test-Path $WebDist)) {
@@ -55,8 +73,12 @@ try {
     $listener = Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1
     if ($listener) {
       $procObj = Get-Process -Id $listener.OwningProcess -ErrorAction SilentlyContinue
+      $procInfo = Get-CimInstance Win32_Process -Filter "ProcessId=$($listener.OwningProcess)" -ErrorAction SilentlyContinue
       $latestDistTime = (Get-ChildItem (Join-Path $PSScriptRoot 'server\dist') -File | Sort-Object LastWriteTime -Descending | Select-Object -First 1).LastWriteTime
-      if ($procObj -and $latestDistTime -and ($latestDistTime -gt $procObj.StartTime)) {
+      if ($procInfo -and $procInfo.CommandLine -and ($procInfo.CommandLine -notlike "*$ServerDist*")) {
+        Write-Host '检测到另一目录的 TELA Studio 正在占用端口，正在切换至当前目录启动...' -ForegroundColor Yellow
+        $needsRestart = $true
+      } elseif ($procObj -and $latestDistTime -and ($latestDistTime -gt $procObj.StartTime)) {
         Write-Host '检测到后端代码已更新，正在自动重启 TELA Studio...' -ForegroundColor Yellow
         $needsRestart = $true
       }

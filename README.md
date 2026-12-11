@@ -84,13 +84,7 @@ tela-studio/
    ```
 2. Extract the official `tela-windows-x86_64*.zip` release into the repository root so `tela-windows-x86_64*/bin/tela.exe` exists.
 3. Place (or symlink) your MiniMax-H3 `.safetensors` weights into `models/`, or add an existing read-only model root in **Settings** inside the UI.
-4. Install dependencies and build:
-   ```bash
-   cd app
-   npm run install:all
-   npm run build
-   ```
-5. Double-click **`start-tela-studio.bat`** to launch TELA Studio at `http://127.0.0.1:3876`. Use the top-right **Exit** button in the UI to stop the background server cleanly.
+4. Double-click **`start-tela-studio.bat`** to launch TELA Studio at `http://127.0.0.1:3876` (on first launch it automatically runs `npm run install:all` and builds both server and web). Use the top-right **Exit** button in the UI to stop the background server cleanly.
 
 ---
 
